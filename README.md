@@ -55,7 +55,8 @@ api-automation
     │   └── log4j2.properties       Logging configuration
     ├── test/java/com/automation/api/tests
     │   ├── BaseTest                Parent class of all tests
-    │   └── CommentTest             Email format test on comments
+    │   ├── CommentTest             Email format test on comments (live API)
+    │   └── EmailValidationTest     Unit tests of the email rule (no API call)
     └── test/resources
         └── data.properties         Test data (e.g. username)
 ```
@@ -78,6 +79,10 @@ Written out for a manual run (setup, steps, expected results) in [docs/manual-te
 2. Get all posts written by that user (`GET /posts?userId={id}`).
 3. Get all comments on each post (`GET /comments?postId={id}`).
 4. Check every comment's email against an email regex. A soft assert collects all failures, so one run reports every badly formatted email.
+
+### Test scenarios TC-202 and TC-203: `EmailValidationTest`
+
+Unit tests of the email rule itself (`Util.isValidEmail`), with no API call. Two TestNG data providers list the addresses: 7 that must be accepted (TC-202, e.g. `name@example.company`) and 13 that must be rejected (TC-203, e.g. `name@example..com`, `name@example.c`), each with the reason. They make sure TC-201 can neither pass on a malformed address nor fail on a valid one.
 
 ## Prerequisites
 

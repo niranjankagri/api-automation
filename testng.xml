@@ -9,6 +9,7 @@
   <test thread-count="5" name="Test">
     <classes>
       <class name="com.automation.api.tests.CommentTest"/>
+      <class name="com.automation.api.tests.EmailValidationTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
